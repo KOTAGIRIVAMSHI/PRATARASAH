@@ -89,7 +89,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${cinzel.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${cinzel.variable} ${outfit.variable}`} data-scroll-behavior="smooth">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
         <script
@@ -100,7 +100,8 @@ export default function RootLayout({
       <body style={{ 
         backgroundColor: 'var(--color-background)', 
         color: 'var(--color-text)',
-        position: 'relative'
+        position: 'relative',
+        margin: 0
       }}>
         <PageLoader />
         <AmbientGlow />

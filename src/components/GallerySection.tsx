@@ -6,23 +6,23 @@ import Image from 'next/image';
 
 const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1563379091339-0efb17a395da?auto=format&fit=crop&q=80&w=2070",
+    src: "/images/hero_biryani.png",
     title: "Signature Dum Biryani",
     desc: "A timeless masterpiece of flavor and tradition."
   },
   {
-    src: "https://images.unsplash.com/photo-1601050690597-df056fb04791?auto=format&fit=crop&q=80&w=2070",
+    src: "/images/paneer.png",
     title: "Golden Paneer Tikka",
-    desc: "Redefining traditional hospitality."
+    desc: "Redefining traditional Indian heritage."
   },
   {
-    src: "https://images.unsplash.com/photo-1514327132754-abd0743e299e?auto=format&fit=crop&q=80&w=2070",
-    title: "The Nawabi Kebab",
+    src: "/images/hero_biryani.png", // Reusing biryani or another local image
+    title: "The Nawabi Feast",
     desc: "Succulent cuts of artisan tradition."
   },
   {
-    src: "https://images.unsplash.com/photo-1596797052846-3c29ffc128c1?auto=format&fit=crop&q=80&w=1974",
-    title: "Coastal Prawns Curry",
+    src: "/images/fish.png",
+    title: "Coastal Fish Curry",
     desc: "A vibrant tribute to the south."
   }
 ];
