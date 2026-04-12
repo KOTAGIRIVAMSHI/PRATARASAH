@@ -1,0 +1,13 @@
+var R=require("../chunks/ssr/[turbopack]_runtime.js")("server/app/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0tosisd._.js")
+R.c("server/chunks/ssr/0vut_next_dist_esm_build_templates_app-page_0s-8z38.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0b70-8_._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0ayc5wj._.js")
+R.c("server/chunks/ssr/OneDrive_Desktop_BUSSINESS_TIFFEN_src_0z6rwbd._.js")
+R.c("server/chunks/ssr/0vut_next_dist_client_components_10hte59._.js")
+R.c("server/chunks/ssr/0vut_next_dist_client_components_builtin_forbidden_0163u5r.js")
+R.c("server/chunks/ssr/0vut_next_dist_client_components_builtin_unauthorized_0e-4pnu.js")
+R.c("server/chunks/ssr/0vut_next_dist_client_components_builtin_global-error_0i6c.8k.js")
+R.c("server/chunks/ssr/OneDrive_Desktop_BUSSINESS_TIFFEN__next-internal_server_app_page_actions_0cb173..js")
+R.m(61324)
+module.exports=R.m(61324).exports

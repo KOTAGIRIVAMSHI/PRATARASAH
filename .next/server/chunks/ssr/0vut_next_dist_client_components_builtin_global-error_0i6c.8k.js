@@ -1,0 +1,3 @@
+module.exports=[8645,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(56156);a.n(d("[project]/OneDrive/Desktop/BUSSINESS/TIFFEN/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},78382,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(56156);a.n(d("[project]/OneDrive/Desktop/BUSSINESS/TIFFEN/node_modules/next/dist/client/components/builtin/global-error.js"))},65232,a=>{"use strict";a.i(8645);var b=a.i(78382);a.n(b)},33328,a=>{a.n(a.i(65232))}];
+
+//# sourceMappingURL=0vut_next_dist_client_components_builtin_global-error_0i6c.8k.js.map
