@@ -3,11 +3,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
+import Image from 'next/image';
 
 export default function OwnerPage() {
   return (
-    <main style={{ minHeight: '100vh', padding: '8rem 2rem 4rem 2rem', backgroundColor: '#000000' }}>
-      <div className="container" style={{ maxWidth: '1000px', display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+    <main style={{ minHeight: '100vh', padding: '10rem 2rem 4rem 2rem', backgroundColor: 'transparent' }}>
+      <div className="container" style={{ maxWidth: '1000px', display: 'flex', flexDirection: 'column', gap: '5rem' }}>
         
         {/* Header */}
         <motion.div
@@ -16,74 +17,81 @@ export default function OwnerPage() {
            transition={{ duration: 0.8 }}
            style={{ textAlign: 'center' }}
         >
-          <h1 style={{ color: '#FFFFFF', fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1rem' }}>
-            Meet the Visionary
+          <p style={{ color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.4em', fontSize: '0.75rem', fontWeight: 600, marginBottom: '1rem', opacity: 0.6 }}>
+            The Visionary
+          </p>
+          <h1 style={{ color: '#FFFFFF', fontSize: 'clamp(2.5rem, 5vw, 5rem)', marginBottom: '1.5rem', fontFamily: 'var(--font-heading)' }}>
+            Meet the Heart of Pratarasa
           </h1>
-          <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>
-            The passion, the discipline, and the heart behind the Festival of Flavors.
+          <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '1.25rem', maxWidth: '700px', margin: '0 auto', lineHeight: 1.6 }}>
+            Experience the passion, the discipline, and the deep-rooted heritage behind every masterpiece at Pratarasa.
           </p>
         </motion.div>
 
         {/* Content Split */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem', alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '5rem', alignItems: 'flex-start' }}>
           
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
             style={{
                position: 'relative',
                width: '100%',
-               aspectRatio: '3/4',
-               borderRadius: '24px',
-               backgroundColor: '#111111',
-               border: '1px solid rgba(255, 255, 255, 0.1)',
-               boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
-               display: 'flex',
-               alignItems: 'center',
-               justifyContent: 'center',
-               overflow: 'hidden'
+               aspectRatio: '0.8',
+               borderRadius: '32px',
+               overflow: 'hidden',
+               boxShadow: '0 40px 100px rgba(0,0,0,0.8)',
+               border: '1px solid rgba(255, 255, 255, 0.05)'
             }}
           >
-            <div style={{ 
-              position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
-              background: 'radial-gradient(circle, #FFFFFF 0%, transparent 60%)', 
-              opacity: 0.03 
-            }} />
-            <h3 style={{ color: '#FFFFFF', fontSize: '1.5rem', opacity: 0.2, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-               Founder Portrait
-            </h3>
+            <Image 
+              src="/images/founder.png" 
+              alt="The Founder of Pratarasa"
+              fill
+              style={{ objectFit: 'cover' }}
+            />
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+            transition={{ duration: 1, delay: 0.4 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
           >
-            <h2 style={{ fontSize: '2.2rem', color: '#FFFFFF', fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
-              A Journey Rooted in Tradition
-            </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <h2 style={{ fontSize: '2.5rem', color: '#FFFFFF', fontFamily: 'var(--font-heading)', lineHeight: 1.1 }}>
+                A Journey Rooted in Tradition
+              </h2>
+              <div style={{ width: '60px', height: '2px', backgroundColor: '#FFFFFF', opacity: 0.3 }} />
+            </div>
+            
+            <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '1.1rem', lineHeight: 1.8 }}>
               Pratarasa was born from a singular, uncompromising vision: to elevate classic Indian cuisine into a modern, majestic dining experience without losing the soul of home-cooked warmth.
             </p>
-            <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '1.05rem', lineHeight: 1.7 }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.7)', fontSize: '1.1rem', lineHeight: 1.8 }}>
               Every spice is handpicked, every recipe a legacy passed down through generations. Creating Pratarasa wasn't just about opening a restaurant; it was about opening the doors to a rich cultural heritage.
             </p>
             
-            <div style={{ marginTop: '1rem', padding: '2rem', backgroundColor: '#111111', borderRadius: '16px', borderLeft: '4px solid #FFFFFF' }}>
-              <h4 style={{ color: '#FFFFFF', marginBottom: '1rem', fontSize: '1.2rem', fontFamily: 'var(--font-heading)' }}>Direct Contact</h4>
-              <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.7)' }}>
-                  <Phone size={18} color="#FFFFFF" />
-                  <span><strong>9177422402</strong></span>
+            <div style={{ marginTop: '2rem', padding: '2.5rem', backgroundColor: '#111111', borderRadius: '24px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+              <h4 style={{ color: '#FFFFFF', marginBottom: '1.5rem', fontSize: '1.3rem', fontFamily: 'var(--font-heading)' }}>Direct Contact</h4>
+              <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+                <li style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.8)' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Phone size={18} color="#FFFFFF" />
+                  </div>
+                  <span><strong>+91 9177422402</strong></span>
                 </li>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.7)' }}>
-                  <Mail size={18} color="#FFFFFF" />
+                <li style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.8)' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Mail size={18} color="#FFFFFF" />
+                  </div>
                   <span>founder@pratarasa.in</span>
                 </li>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.7)' }}>
-                  <MapPin size={18} color="#FFFFFF" />
+                <li style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', color: 'rgba(255, 255, 255, 0.8)' }}>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <MapPin size={18} color="#FFFFFF" />
+                  </div>
                   <span>Gulmohar Park Colony, Hyderabad</span>
                 </li>
               </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 
@@ -16,98 +16,121 @@ const reviewsData = [
   { text: "Best food with very reasonable Prices Many food Options as well", author: "Suresh Nallapu" }
 ];
 
-// Split reviews into two tracks
 const row1 = reviewsData.slice(0, 5);
 const row2 = reviewsData.slice(5, 9);
 
-const ReviewCard = ({ text, author }: { text: string, author: string }) => (
+const ReviewCard = ({ text, author, isMobile }: { text: string, author: string, isMobile: boolean }) => (
   <div style={{
-    minWidth: '350px',
-    maxWidth: '450px',
-    padding: '2.5rem',
+    minWidth: isMobile ? '300px' : '400px',
+    maxWidth: isMobile ? '350px' : '450px',
+    padding: isMobile ? '2rem' : '3rem',
     backgroundColor: '#111111',
-    borderRadius: '24px',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
-    marginRight: '2rem',
+    borderRadius: '32px',
+    border: '1px solid rgba(255, 255, 255, 0.08)',
+    marginRight: isMobile ? '1.5rem' : '2.5rem',
     position: 'relative',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
-    whiteSpace: 'normal', /* Ensure text wraps */
-    minHeight: '320px',
-    boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
+    whiteSpace: 'normal',
+    minHeight: isMobile ? '220px' : '300px',
+    boxShadow: '0 20px 50px rgba(0,0,0,0.5)'
   }}>
-    <div style={{ position: 'absolute', top: '-15px', left: '2rem', fontSize: '4rem', color: '#FFFFFF', lineHeight: 1, opacity: 0.1, fontFamily: 'var(--font-heading)' }}>
+    <div style={{ position: 'absolute', top: '-15px', left: '2rem', fontSize: isMobile ? '3rem' : '4.5rem', color: '#FFFFFF', lineHeight: 1, opacity: 0.1, fontFamily: 'var(--font-heading)' }}>
       "
     </div>
     <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '1.5rem', position: 'relative', zIndex: 1 }}>
-       {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={16} fill="var(--color-primary)" color="var(--color-primary)" />)}
+       {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={isMobile ? 14 : 18} fill="var(--color-primary)" color="var(--color-primary)" />)}
     </div>
     <p style={{ 
-      color: '#FFFFFF', 
-      fontSize: '1rem', 
-      lineHeight: '1.6',
+      color: 'rgba(255, 255, 255, 0.7)', 
+      fontSize: isMobile ? '0.9rem' : '1.05rem', 
+      lineHeight: '1.7',
       fontStyle: 'italic', 
       marginBottom: '2rem', 
       position: 'relative', 
       zIndex: 1, 
       flex: 1,
-      overflowWrap: 'break-word' /* Handle long words */
+      overflowWrap: 'break-word'
     }}>
       {text}
     </p>
-    <h4 style={{ color: 'var(--color-primary)', fontSize: '0.9rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 'auto' }}>
+    <h4 style={{ color: 'var(--color-primary)', fontSize: isMobile ? '0.75rem' : '0.9rem', letterSpacing: '0.15em', textTransform: 'uppercase', marginTop: 'auto', fontWeight: 800 }}>
       — {author}
     </h4>
   </div>
 );
 
 export default function ReviewsSection() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   return (
     <section style={{
-      padding: '8rem 0',
-      backgroundColor: '#000000',
+      padding: isMobile ? '4rem 0' : '10rem 0',
+      backgroundColor: 'transparent',
       position: 'relative',
-      overflow: 'hidden'
+      overflow: 'hidden',
+      borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
     }}>
-      <div style={{ textAlign: 'center', marginBottom: '4rem', padding: '0 2rem' }}>
-        <h2 style={{ color: '#FFFFFF', fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '0.5rem', fontFamily: 'var(--font-heading)' }}>
-          Real Guest Experiences
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
+        style={{ textAlign: 'center', marginBottom: isMobile ? '3rem' : '6rem', padding: '0 2rem' }}
+      >
+        <h2 style={{ 
+          color: '#FFFFFF', 
+          fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', 
+          marginBottom: '0.5rem', 
+          fontFamily: 'var(--font-heading)',
+          lineHeight: 1.1 
+        }}>
+          Guest Experiences
         </h2>
-        <p style={{ color: 'var(--color-primary)', fontSize: '1.2rem', letterSpacing: '0.05em' }}>
-          Pulled directly from our authentic Google Reviews
+        <p style={{ color: 'var(--color-primary)', fontSize: '1.2rem', letterSpacing: '0.05em', opacity: 0.8 }}>
+          What our diners are saying about Pratarasah
         </p>
-      </div>
+      </motion.div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-        {/* Track 1 - Left to Right */}
+      <motion.div 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 0.3 }}
+        style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '2rem' : '4rem' }}
+      >
         <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', padding: '1rem 0' }}>
           <motion.div
              animate={{ x: ["-50%", "0%"] }}
              transition={{ ease: "linear", duration: 60, repeat: Infinity }}
-             style={{ display: 'flex', paddingLeft: '2rem' }}
+             style={{ display: 'flex', paddingLeft: '2.5rem' }}
           >
-             {/* Duplicate for infinite loop */}
              {[...row1, ...row1, ...row1].map((review, idx) => (
-                <ReviewCard key={idx} text={review.text} author={review.author} />
+                <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
              ))}
           </motion.div>
         </div>
 
-        {/* Track 2 - Left to Right (offset/different speed) */}
         <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', padding: '1rem 0' }}>
           <motion.div
              animate={{ x: ["-50%", "0%"] }}
              transition={{ ease: "linear", duration: 80, repeat: Infinity }}
-             style={{ display: 'flex', paddingLeft: '2rem', marginLeft: '-150px' }}
+             style={{ display: 'flex', paddingLeft: '2.5rem', marginLeft: '-150px' }}
           >
-             {/* Duplicate for infinite loop */}
              {[...row2, ...row2, ...row2].map((review, idx) => (
-                <ReviewCard key={idx} text={review.text} author={review.author} />
+                <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
              ))}
           </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

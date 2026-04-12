@@ -1,31 +1,58 @@
 "use client";
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail } from 'lucide-react';
+import Image from 'next/image';
 
 export default function FooterSection() {
   return (
     <footer style={{
-      backgroundColor: '#000000',
+      backgroundColor: 'transparent',
       color: 'rgba(255, 255, 255, 0.7)',
       padding: '6rem 2rem 3rem 2rem',
       borderTop: '1px solid rgba(255, 255, 255, 0.1)'
     }}>
-      <div className="container" style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-        gap: '4rem',
-        marginBottom: '4rem'
-      }}>
+      <motion.div 
+        className="container" 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={{
+          hidden: { opacity: 0, y: 30 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: 1,
+              staggerChildren: 0.1,
+              ease: [0.16, 1, 0.3, 1] as const
+            }
+          }
+        }}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+          gap: '4rem',
+          marginBottom: '4rem'
+        }}
+      >
         {/* Brand & Socials */}
-        <div>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
+          <Image 
+            src="/pratarasah-logo.png" 
+            alt="Pratarasah Logo" 
+            width={60} 
+            height={60} 
+            style={{ objectFit: 'contain', marginBottom: '1.5rem' }} 
+          />
           <h2 style={{
             color: '#FFFFFF',
             fontSize: '2rem',
             fontFamily: 'var(--font-heading)',
             marginBottom: '1rem'
           }}>
-            Pratarasa
+            Pratarasah
           </h2>
           <p style={{ marginBottom: '1.5rem', lineHeight: 1.6 }}>
             A Festival of Flavors.<br/>
@@ -35,10 +62,10 @@ export default function FooterSection() {
             <a href="#" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255, 255, 255, 0.2)' }}>Instagram</a>
             <a href="#" style={{ color: '#FFFFFF', borderBottom: '1px solid rgba(255, 255, 255, 0.2)' }}>Facebook</a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Location */}
-        <div>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
           <h3 style={{ color: '#fff', fontSize: '1.2rem', marginBottom: '1.5rem', fontFamily: 'var(--font-heading)' }}>Find Us</h3>
           <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <li style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
@@ -50,10 +77,10 @@ export default function FooterSection() {
               </span>
             </li>
           </ul>
-        </div>
+        </motion.div>
 
         {/* Contact */}
-        <div>
+        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
           <h3 style={{ color: '#fff', fontSize: '1.2rem', marginBottom: '1.5rem', fontFamily: 'var(--font-heading)' }}>Contact</h3>
           <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <li style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
@@ -65,17 +92,23 @@ export default function FooterSection() {
               <span>reservations@pratarasa.in</span>
             </li>
           </ul>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
 
-      <div style={{
-        textAlign: 'center',
-        paddingTop: '2rem',
-        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-        fontSize: '0.9rem'
-      }}>
-        © {new Date().getFullYear()} Pratarasa Dining. All Rights Reserved.
-      </div>
+      <motion.div 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 0.5 }}
+        style={{
+          textAlign: 'center',
+          paddingTop: '2rem',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+          fontSize: '0.9rem'
+        }}
+      >
+        © {new Date().getFullYear()} Pratarasah Dining. All Rights Reserved.
+      </motion.div>
     </footer>
   );
 }

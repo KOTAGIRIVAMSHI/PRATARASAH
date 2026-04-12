@@ -1,5 +1,40 @@
-node_modules
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Next.js build output
 .next/
+out/
+
+# Production build output
 dist/
-.env*
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment variables
+.env*.local
+.env
+
+# MacOS files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing
+coverage/
+
+# Misc
+.turbo
+.vercel
 temp/
