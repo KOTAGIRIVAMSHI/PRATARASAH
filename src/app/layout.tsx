@@ -4,6 +4,9 @@ import "./globals.css";
 import NavBar from "@/components/NavBar";
 import PageLoader from "@/components/PageLoader";
 import AmbientGlow from "@/components/AmbientGlow";
+import FooterSection from "@/components/FooterSection";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import GoldDust from "@/components/GoldDust";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -97,7 +100,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body style={{ 
+      <body suppressHydrationWarning style={{ 
         backgroundColor: 'var(--color-background)', 
         color: 'var(--color-text)',
         position: 'relative',
@@ -106,8 +109,11 @@ export default function RootLayout({
         <PageLoader />
         <AmbientGlow />
         <div style={{ position: 'relative', zIndex: 1 }}>
+          <GoldDust />
           <NavBar />
           {children}
+          <FooterSection />
+          <WhatsAppButton />
         </div>
       </body>
     </html>

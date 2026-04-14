@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Unified Menu Data from menu.txt
 const menuData = [
@@ -57,8 +57,11 @@ export default function MenuPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobile, setIsMobile] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setMounted(true);
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
     window.addEventListener('resize', handleResize);
@@ -101,89 +104,199 @@ export default function MenuPage() {
     }
   };
 
+  const activeCatRef = useRef<HTMLButtonElement>(null);
+  const [activeRect, setActiveRect] = useState({ left: 0, width: 0 });
+
+  useEffect(() => {
+    if (activeCatRef.current) {
+      setActiveRect({
+        left: activeCatRef.current.offsetLeft,
+        width: activeCatRef.current.offsetWidth
+      });
+    }
+  }, [activeCategory]);
+
+  const scrollCategories = (direction: 'left' | 'right') => {
+    if (scrollRef.current) {
+      const scrollAmount = 250;
+      scrollRef.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
   return (
     <main style={{ backgroundColor: 'transparent', minHeight: '100vh', color: '#fff' }}>
-      {/* Header */}
-      <div style={{ padding: isMobile ? '6rem 1.2rem 2rem' : '10rem 2rem 4rem', textAlign: 'center' }}>
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.5 }}
-          transition={{ duration: 1.5 }}
-          style={{ letterSpacing: '0.4em', fontSize: '0.65rem', textTransform: 'uppercase', marginBottom: '1rem' }}
-        >
-          Pratarasah Signature
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 5rem)', fontFamily: 'var(--font-heading)', margin: 0 }}
-        >
-          The Menu
-        </motion.h1>
+      {/* Background Decor */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: -1, opacity: 0.15, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '10%', right: '-10%', width: '50vw', height: '50vw', background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%)', filter: 'blur(100px)' }} />
+        <div style={{ position: 'absolute', bottom: '10%', left: '-10%', width: '60vw', height: '60vw', background: 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%)', filter: 'blur(120px)' }} />
       </div>
 
-      <div className="container" style={{ maxWidth: '900px', margin: '0 auto', padding: isMobile ? '0 1.2rem 6rem' : '0 2rem 10rem' }}>
-        {/* Search & Tabs */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          style={{ marginBottom: isMobile ? '3rem' : '5rem' }}
+      {/* Header */}
+      <div style={{ padding: isMobile ? '8rem 1.2rem 4rem' : '12rem 2rem 6rem', textAlign: 'center', position: 'relative' }}>
+        <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] as const }}
         >
-          <div style={{ position: 'relative', marginBottom: isMobile ? '2rem' : '3rem' }}>
-            <Search style={{ position: 'absolute', left: '0', top: '50%', transform: 'translateY(-50%)', opacity: 0.3 }} size={16} />
-            <input 
-              type="text" 
-              placeholder="SEARCH DISHES..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '1rem 0 1rem 2.2rem',
-                backgroundColor: 'transparent',
-                border: 'none',
-                borderBottom: '1px solid rgba(255,255,255,0.1)',
-                color: '#fff',
-                fontSize: '0.85rem',
-                letterSpacing: '0.1em',
-                outline: 'none'
-              }}
-            />
-          </div>
+          <p style={{ letterSpacing: '0.6em', fontSize: '0.6rem', textTransform: 'uppercase', marginBottom: '1.2rem', color: 'var(--color-primary)', fontWeight: 800 }}>
+            Artisanal Selection
+          </p>
+          <h1 style={{ fontSize: 'clamp(3.5rem, 12vw, 7rem)', fontFamily: 'var(--font-heading)', margin: 0, lineHeight: 0.85, letterSpacing: '-0.04em' }}>
+            The Menu
+          </h1>
+        </motion.div>
+      </div>
 
+      <div style={{ maxWidth: '1000px', margin: '0 auto', padding: isMobile ? '0 1.2rem 8rem' : '0 2rem 12rem' }}>
+        {/* Floating Search & Chips */}
+        <div style={{ 
+          position: 'sticky', 
+          top: '70px', 
+          zIndex: 40, 
+          padding: '1.5rem 0', 
+          marginTop: '-1rem'
+        }}>
+          {/* Centered Search Pill */}
           <div style={{ 
-            display: 'flex', 
-            gap: isMobile ? '1.5rem' : '2.5rem', 
-            overflowX: 'auto', 
-            scrollbarWidth: 'none', 
-            maskImage: 'linear-gradient(to right, black 85%, transparent)',
-            borderBottom: '1px solid rgba(255,255,255,0.05)' 
+            maxWidth: '500px', 
+            margin: '0 auto 1.5rem', 
+            position: 'relative'
           }}>
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              borderRadius: '100px',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              padding: '0 1.5rem',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
+              transition: 'transform 0.3s ease, border-color 0.3s ease',
+            }}>
+              <Search style={{ opacity: 0.5, color: 'var(--color-primary)' }} size={16} />
+              <input 
+                type="text" 
+                placeholder="SEARCH DISHES..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
-                  padding: '1rem 0',
+                  width: '100%',
+                  padding: '1rem 1rem',
                   backgroundColor: 'transparent',
                   border: 'none',
-                  borderBottom: `2px solid ${activeCategory === cat ? '#C5A059' : 'transparent'}`,
-                  color: activeCategory === cat ? '#fff' : 'rgba(255,255,255,0.4)',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.15em',
-                  textTransform: 'uppercase',
+                  color: '#fff',
+                  fontSize: '0.8rem',
+                  letterSpacing: '0.2em',
+                  outline: 'none',
+                  fontFamily: 'var(--font-heading)'
+                }}
+                suppressHydrationWarning
+              />
+            </div>
+          </div>
+
+          {/* Floating Category Chips - Scrollable Fix */}
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+            {!isMobile && (
+              <button 
+                onClick={() => scrollCategories('left')}
+                style={{ 
+                  backgroundColor: 'rgba(255,255,255,0.1)', 
+                  border: '1px solid rgba(255,255,255,0.1)', 
+                  borderRadius: '50%', 
+                  padding: '0.4rem', 
+                  color: '#fff', 
                   cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.3s'
+                  zIndex: 2,
+                  backdropFilter: 'blur(10px)',
+                  marginRight: '1rem'
                 }}
               >
-                {cat}
+                <ChevronLeft size={20} />
               </button>
-            ))}
+            )}
+
+            <div 
+              style={{ 
+                width: '100%',
+                overflowX: 'auto',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+                WebkitOverflowScrolling: 'touch',
+                padding: '0 1rem 1rem',
+                display: 'flex',
+                justifyContent: isMobile ? 'flex-start' : 'center'
+              }}
+              ref={scrollRef}
+            >
+              <div
+                className="filter-scroll-container"
+                style={{ 
+                  display: 'flex', 
+                  gap: '0.8rem', 
+                  justifyContent: 'flex-start',
+                  minWidth: 'max-content',
+                  padding: '0 1rem'
+                }}
+              >
+                <style jsx global>{`
+                  .filter-scroll-container::-webkit-scrollbar {
+                    display: none;
+                  }
+                `}</style>
+                {categories.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    style={{
+                      padding: '0.65rem 1.6rem',
+                      backgroundColor: activeCategory === cat ? '#fff' : 'rgba(255,255,255,0.03)',
+                      backdropFilter: 'blur(10px)',
+                      borderRadius: '100px',
+                      border: '1px solid',
+                      borderColor: activeCategory === cat ? '#fff' : 'rgba(255,255,255,0.1)',
+                      color: activeCategory === cat ? '#000' : 'rgba(255,255,255,0.6)',
+                      fontSize: '0.75rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.12em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                      boxShadow: activeCategory === cat ? '0 15px 30px rgba(255,255,255,0.15)' : 'none'
+                    }}
+                    suppressHydrationWarning
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {!isMobile && (
+              <button 
+                onClick={() => scrollCategories('right')}
+                style={{ 
+                  backgroundColor: 'rgba(255,255,255,0.1)', 
+                  border: '1px solid rgba(255,255,255,0.1)', 
+                  borderRadius: '50%', 
+                  padding: '0.4rem', 
+                  color: '#fff', 
+                  cursor: 'pointer',
+                  zIndex: 2,
+                  backdropFilter: 'blur(10px)',
+                  marginLeft: '1rem'
+                }}
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
           </div>
-        </motion.div>
+        </div>
 
         {/* Menu Listings */}
         <AnimatePresence mode="wait">
@@ -196,58 +309,75 @@ export default function MenuPage() {
           >
             {Object.entries(groupedItems).map(([catName, items]) => (
               <div key={catName} style={{ marginBottom: isMobile ? '4rem' : '6rem' }}>
-                <motion.h2 
+                <motion.div 
                   variants={itemVariants}
-                  style={{ 
-                    fontFamily: 'var(--font-heading)', 
-                    fontSize: isMobile ? '1.2rem' : '1.5rem', 
-                    color: '#C5A059', 
-                    marginBottom: isMobile ? '2rem' : '2.5rem',
-                    letterSpacing: '0.1em',
-                    textTransform: 'uppercase'
-                  }}
+                  style={{ marginBottom: isMobile ? '3rem' : '4rem', display: 'flex', alignItems: 'center', gap: '1.5rem' }}
                 >
-                  {catName}
-                </motion.h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1.2rem' : '1.5rem' }}>
+                  <h2 style={{ 
+                    fontFamily: 'var(--font-heading)', 
+                    fontSize: isMobile ? '1.4rem' : '1.8rem', 
+                    color: 'var(--color-primary)', 
+                    margin: 0,
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    whiteSpace: 'nowrap'
+                  }}>
+                    {catName}
+                  </h2>
+                  <div style={{ height: '1px', flex: 1, background: 'linear-gradient(to right, rgba(197, 160, 89, 0.4), transparent)' }} />
+                </motion.div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '1.5rem' : '2rem' }}>
                   {items.map((item) => (
                     <motion.div 
                       key={item.name} 
                       variants={itemVariants}
-                      style={{ display: 'flex', alignItems: 'baseline', gap: '0.6rem' }}
+                      whileHover={{ x: 10 }}
+                      style={{ 
+                        display: 'flex', 
+                        alignItems: 'baseline', 
+                        gap: '1rem',
+                        cursor: 'pointer'
+                      }}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexShrink: 0 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexShrink: 0, opacity: 0.6 }}>
                         {item.isVeg ? (
-                          <div style={{ width: '8px', height: '8px', border: '1px solid #4CAF50', padding: '1px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: '10px', height: '10px', border: '1px solid #4CAF50', padding: '1px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <div style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: '#4CAF50' }} />
                           </div>
                         ) : (
-                          <div style={{ width: '8px', height: '8px', border: '1px solid #FF5722', padding: '1px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: '10px', height: '10px', border: '1px solid #FF5722', padding: '1px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <div style={{ width: '4px', height: '4px', borderRadius: '50%', backgroundColor: '#FF5722' }} />
                           </div>
                         )}
                       </div>
-                      <span style={{ 
-                        fontSize: isMobile ? '0.95rem' : '1.05rem', 
-                        fontWeight: 400, 
-                        letterSpacing: '0.02em',
-                        color: 'rgba(255,255,255,0.95)',
-                        lineHeight: 1.4
-                      }}>
-                        {item.name}
-                      </span>
                       
-                      <div style={{ flex: 1, borderBottom: '1px dotted rgba(255,255,255,0.12)', marginBottom: '0.45em' }} />
+                      <div style={{ flex: 1, display: 'flex', alignItems: 'baseline', gap: '0.8rem' }}>
+                        <span style={{ 
+                          fontSize: isMobile ? '1.1rem' : '1.3rem', 
+                          fontWeight: 500, 
+                          fontFamily: 'var(--font-heading)',
+                          letterSpacing: '0.02em',
+                          color: 'rgba(255,255,255,0.95)',
+                          lineHeight: 1.2,
+                          transition: 'color 0.3s'
+                        }}>
+                          {item.name}
+                        </span>
+                        
+                        <div style={{ flex: 1, borderBottom: '1px dotted rgba(255,255,255,0.1)', marginBottom: '0.45em' }} />
 
-                      <span style={{ 
-                        fontSize: isMobile ? '0.9rem' : '1rem', 
-                        fontWeight: 700, 
-                        color: '#C5A059',
-                        fontFamily: 'var(--font-heading)',
-                        flexShrink: 0
-                      }}>
-                        ₹{item.price}
-                      </span>
+                        <span style={{ 
+                          fontSize: isMobile ? '1rem' : '1.2rem', 
+                          fontWeight: 800, 
+                          color: 'var(--color-primary)',
+                          fontFamily: 'var(--font-heading)',
+                          flexShrink: 0,
+                          textAlign: 'right',
+                          minWidth: '60px'
+                        }}>
+                          ₹{item.price}
+                        </span>
+                      </div>
                     </motion.div>
                   ))}
                 </div>

@@ -56,10 +56,11 @@ export default function BookingCTASection() {
       }} />
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] as const }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="will-change-transform"
         style={{
           position: 'relative',
           zIndex: 1,
@@ -72,18 +73,12 @@ export default function BookingCTASection() {
           boxShadow: '0 50px 100px rgba(0,0,0,0.5)'
         }}
       >
-        <motion.p 
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 0.6, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.8 }}
-          style={{ color: '#000000', textTransform: 'uppercase', letterSpacing: '0.5em', fontSize: '0.75rem', fontWeight: 800, marginBottom: '2rem' }}
+        <p 
+          style={{ color: '#000000', textTransform: 'uppercase', letterSpacing: '0.5em', fontSize: '0.75rem', fontWeight: 800, marginBottom: '2rem', opacity: 0.6 }}
         >
           Limited Availability
-        </motion.p>
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
+        </p>
+        <h2 
           style={{
             color: '#000000',
             fontSize: 'clamp(2.5rem, 8vw, 5.5rem)',
@@ -94,11 +89,8 @@ export default function BookingCTASection() {
           }}
         >
           Secure Your Table<br />at the Festival
-        </motion.h2>
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
+        </h2>
+        <p 
           style={{
             color: '#333333',
             fontSize: isMobile ? '1rem' : '1.25rem',
@@ -108,7 +100,7 @@ export default function BookingCTASection() {
           }}
         >
           Join us for an evening where tradition meets majesty. Each reservation is a curated journey through India&apos;s finest culinary landscapes.
-        </motion.p>
+        </p>
         
         <motion.button
           initial={{ opacity: 0, y: 20 }}

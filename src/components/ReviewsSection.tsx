@@ -20,45 +20,73 @@ const row1 = reviewsData.slice(0, 5);
 const row2 = reviewsData.slice(5, 9);
 
 const ReviewCard = ({ text, author, isMobile }: { text: string, author: string, isMobile: boolean }) => (
-  <div style={{
-    minWidth: isMobile ? '300px' : '400px',
-    maxWidth: isMobile ? '350px' : '450px',
-    padding: isMobile ? '2rem' : '3rem',
-    backgroundColor: '#111111',
-    borderRadius: '32px',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
-    marginRight: isMobile ? '1.5rem' : '2.5rem',
-    position: 'relative',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    whiteSpace: 'normal',
-    minHeight: isMobile ? '220px' : '300px',
-    boxShadow: '0 20px 50px rgba(0,0,0,0.5)'
-  }}>
-    <div style={{ position: 'absolute', top: '-15px', left: '2rem', fontSize: isMobile ? '3rem' : '4.5rem', color: '#FFFFFF', lineHeight: 1, opacity: 0.1, fontFamily: 'var(--font-heading)' }}>
-      "
+  <motion.div 
+    className="heritage-card" 
+    whileHover={{ 
+      rotateX: isMobile ? 0 : 5, 
+      rotateY: isMobile ? 0 : 5,
+      perspective: 1000
+    }}
+    style={{
+      minWidth: isMobile ? '300px' : '400px',
+      maxWidth: isMobile ? '350px' : '450px',
+      padding: isMobile ? '2rem' : '2.5rem',
+      borderRadius: '32px',
+      marginRight: isMobile ? '1.5rem' : '2.5rem',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      whiteSpace: 'normal',
+      minHeight: isMobile ? '240px' : '320px',
+    }}
+  >
+    <div style={{ position: 'absolute', top: '1.5rem', right: '2rem', fontSize: '4rem', color: '#C5A059', lineHeight: 1, opacity: 0.1, fontFamily: 'serif' }}>
+      ”
     </div>
-    <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '1.5rem', position: 'relative', zIndex: 1 }}>
-       {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={isMobile ? 14 : 18} fill="var(--color-primary)" color="var(--color-primary)" />)}
+    
+    <div style={{ display: 'flex', gap: '0.2rem', marginBottom: '1.5rem' }}>
+       {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={isMobile ? 12 : 14} fill="#C5A059" color="#C5A059" />)}
     </div>
+
     <p style={{ 
-      color: 'rgba(255, 255, 255, 0.7)', 
+      color: 'rgba(255, 255, 255, 0.85)', 
       fontSize: isMobile ? '0.9rem' : '1.05rem', 
-      lineHeight: '1.7',
-      fontStyle: 'italic', 
-      marginBottom: '2rem', 
-      position: 'relative', 
-      zIndex: 1, 
+      lineHeight: '1.6',
+      fontWeight: 400,
+      marginBottom: '2.5rem', 
       flex: 1,
       overflowWrap: 'break-word'
     }}>
       {text}
     </p>
-    <h4 style={{ color: 'var(--color-primary)', fontSize: isMobile ? '0.75rem' : '0.9rem', letterSpacing: '0.15em', textTransform: 'uppercase', marginTop: 'auto', fontWeight: 800 }}>
-      — {author}
-    </h4>
-  </div>
+
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: 'auto', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '1.5rem' }}>
+      <div className="avatar-gold" style={{ 
+        width: isMobile ? '36px' : '44px', 
+        height: isMobile ? '36px' : '44px', 
+        borderRadius: '50%',
+        fontSize: isMobile ? '0.8rem' : '0.9rem',
+        flexShrink: 0
+      }}>
+        {author.charAt(0)}
+      </div>
+      <div>
+        <h4 style={{ 
+          color: '#FFFFFF', 
+          fontSize: isMobile ? '0.85rem' : '0.95rem', 
+          fontFamily: 'var(--font-heading)',
+          fontWeight: 700,
+          margin: 0,
+          letterSpacing: '0.05em'
+        }}>
+          {author}
+        </h4>
+        <p style={{ color: '#C5A059', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0.2rem 0 0 0', fontWeight: 600 }}>
+          Verified Guest
+        </p>
+      </div>
+    </div>
+  </motion.div>
 );
 
 export default function ReviewsSection() {
@@ -91,7 +119,8 @@ export default function ReviewsSection() {
           fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', 
           marginBottom: '0.5rem', 
           fontFamily: 'var(--font-heading)',
-          lineHeight: 1.1 
+          lineHeight: 1.1,
+          textShadow: '0 0 30px rgba(197, 160, 89, 0.2)' 
         }}>
           Guest Experiences
         </h2>
@@ -107,29 +136,43 @@ export default function ReviewsSection() {
         transition={{ duration: 1, delay: 0.3 }}
         style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '2rem' : '4rem' }}
       >
-        <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', padding: '1rem 0' }}>
-          <motion.div
-             animate={{ x: ["-50%", "0%"] }}
-             transition={{ ease: "linear", duration: 60, repeat: Infinity }}
-             style={{ display: 'flex', paddingLeft: '2.5rem' }}
-          >
-             {[...row1, ...row1, ...row1].map((review, idx) => (
-                <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
-             ))}
-          </motion.div>
+        <div style={{ overflow: 'hidden', width: '100%' }}>
+          <div className="animate-marquee">
+            {[...row1, ...row1, ...row1, ...row1].map((review, idx) => (
+              <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
+            ))}
+          </div>
         </div>
 
-        <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', display: 'flex', padding: '1rem 0' }}>
-          <motion.div
-             animate={{ x: ["-50%", "0%"] }}
-             transition={{ ease: "linear", duration: 80, repeat: Infinity }}
-             style={{ display: 'flex', paddingLeft: '2.5rem', marginLeft: '-150px' }}
-          >
-             {[...row2, ...row2, ...row2].map((review, idx) => (
-                <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
-             ))}
-          </motion.div>
+        <div style={{ overflow: 'hidden', width: '100%' }}>
+          <div className="animate-marquee-reverse">
+            {[...row2, ...row2, ...row2, ...row2].map((review, idx) => (
+              <ReviewCard key={idx} text={review.text} author={review.author} isMobile={isMobile} />
+            ))}
+          </div>
         </div>
+      </motion.div>
+
+      {/* Review Us Call to Action */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.5 }}
+        style={{ 
+          marginTop: isMobile ? '4rem' : '6rem', 
+          textAlign: 'center' 
+        }}
+      >
+        <a 
+          href="https://search.google.com/local/writereview?placeid=ChIJDfr1jMCTyzsR0eS5km5y3d0"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-review-us"
+        >
+          <Star size={18} fill="currentColor" />
+          Review Us on Google
+        </a>
       </motion.div>
     </section>
   );

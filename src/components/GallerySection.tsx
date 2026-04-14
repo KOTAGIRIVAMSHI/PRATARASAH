@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 
 const galleryImages = [
@@ -37,65 +37,78 @@ export default function GallerySection() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const GalleryCard = ({ img, idx }: { img: typeof galleryImages[0], idx: number }) => (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 30 }}
-      whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ 
-        duration: 1.2, 
-        delay: isMobile ? 0 : idx * 0.1, 
-        ease: [0.16, 1, 0.3, 1] as const 
-      }}
-      whileHover={!isMobile ? { y: -20, scale: 1.02 } : {}}
-      style={{
-        position: 'relative',
-        flex: isMobile ? '0 0 300px' : 'auto',
-        height: isMobile ? '400px' : '550px',
-        borderRadius: isMobile ? '32px' : '40px',
-        overflow: 'hidden',
-        backgroundColor: '#111',
-        cursor: 'pointer',
-        boxShadow: '0 40px 80px rgba(0,0,0,0.6)',
-        marginRight: isMobile ? '1.5rem' : '0'
-      }}
-    >
-      <Image 
-        src={img.src} 
-        alt={img.title} 
-        fill 
-        style={{ objectFit: 'cover', opacity: 0.6 }} 
-        sizes="(max-width: 768px) 300px, 400px"
-      />
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        background: 'linear-gradient(to top, rgba(0,0,0,0.95), transparent 60%)',
-        padding: isMobile ? '2rem' : '3rem',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-end'
-      }}>
-        <h3 style={{ 
-          color: '#fff', 
-          fontSize: isMobile ? '1.6rem' : '2rem', 
-          fontFamily: 'var(--font-heading)', 
-          marginBottom: '0.8rem',
-          lineHeight: 1.1
+  const GalleryCard = ({ img, idx }: { img: typeof galleryImages[0], idx: number }) => {
+    const cardRef = useRef(null);
+    const { scrollYProgress } = useScroll({
+      target: cardRef,
+      offset: ["start end", "end start"]
+    });
+
+    const yMove = useTransform(scrollYProgress, [0, 1], [50, -50]);
+
+    return (
+      <motion.div
+        ref={cardRef}
+        initial={{ opacity: 0, scale: 0.95 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ 
+          duration: 1.2, 
+          delay: isMobile ? 0 : idx * 0.1, 
+          ease: [0.16, 1, 0.3, 1] as const 
+        }}
+        whileHover={!isMobile ? { y: -10, scale: 1.02 } : {}}
+        className="will-change-transform"
+        style={{
+          position: 'relative',
+          flex: isMobile ? '0 0 300px' : 'auto',
+          height: isMobile ? '400px' : '550px',
+          borderRadius: isMobile ? '32px' : '40px',
+          overflow: 'hidden',
+          backgroundColor: '#111',
+          cursor: 'pointer',
+          boxShadow: '0 40px 80px rgba(0,0,0,0.6)',
+          marginRight: isMobile ? '1.5rem' : '0',
+          y: yMove
+        }}
+      >
+        <Image 
+          src={img.src} 
+          alt={img.title} 
+          fill 
+          style={{ objectFit: 'cover', opacity: 0.6 }} 
+          sizes="(max-width: 768px) 300px, 400px"
+        />
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(to top, rgba(0,0,0,0.95), transparent 60%)',
+          padding: isMobile ? '2rem' : '3rem',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end'
         }}>
-          {img.title}
-        </h3>
-        <p style={{ 
-          color: 'rgba(255,255,255,0.6)', 
-          fontSize: isMobile ? '0.85rem' : '1rem', 
-          lineHeight: 1.6,
-          margin: 0
-        }}>
-          {img.desc}
-        </p>
-      </div>
-    </motion.div>
-  );
+          <h3 style={{ 
+            color: '#fff', 
+            fontSize: isMobile ? '1.6rem' : '2rem', 
+            fontFamily: 'var(--font-heading)', 
+            marginBottom: '0.8rem',
+            lineHeight: 1.1
+          }}>
+            {img.title}
+          </h3>
+          <p style={{ 
+            color: 'rgba(255,255,255,0.6)', 
+            fontSize: isMobile ? '0.85rem' : '1rem', 
+            lineHeight: 1.6,
+            margin: 0
+          }}>
+            {img.desc}
+          </p>
+        </div>
+      </motion.div>
+    );
+  };
 
   return (
     <section style={{ 
@@ -128,16 +141,12 @@ export default function GallerySection() {
 
       {/* Marquee for Mobile, Grid for Desktop */}
       {isMobile ? (
-        <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', width: '100%' }}>
-          <motion.div
-            animate={{ x: ["-100%", "0%"] }}
-            transition={{ ease: "linear", duration: 30, repeat: Infinity }}
-            style={{ display: 'flex' }}
-          >
-            {[...galleryImages, ...galleryImages, ...galleryImages].map((img, idx) => (
+        <div style={{ overflow: 'hidden', width: '100%' }}>
+          <div className="animate-marquee">
+            {[...galleryImages, ...galleryImages, ...galleryImages, ...galleryImages].map((img, idx) => (
               <GalleryCard key={idx} img={img} idx={idx} />
             ))}
-          </motion.div>
+          </div>
         </div>
       ) : (
         <div className="container" style={{ maxWidth: '1400px', margin: '0 auto' }}>

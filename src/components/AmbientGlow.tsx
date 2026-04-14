@@ -23,30 +23,11 @@ export default function AmbientGlow() {
       overflow: 'hidden',
       backgroundColor: 'transparent'
     }}>
-      {blobs.map((blob) => (
-        <motion.div
-          key={blob.id}
-          animate={{
-            x: blob.x,
-            y: blob.y,
-            scale: [1, 1.1, 1],
-          }}
-          transition={{
-            duration: blob.duration,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          style={{
-            position: 'absolute',
-            width: blob.size,
-            height: blob.size,
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${blob.color} 0%, transparent 70%)`,
-            filter: 'blur(80px)',
-            opacity: 0.8,
-          }}
-        />
-      ))}
+      {/* Optimized CSS Blobs */}
+      <div className="ambient-blob ambient-blob-1" />
+      <div className="ambient-blob ambient-blob-2" />
+      
+      {/* Noise Texture Overlay */}
       
       {/* Noise Texture Overlay for extra premium feel */}
       <div style={{

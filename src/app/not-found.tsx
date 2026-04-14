@@ -1,37 +1,41 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 export default function NotFound() {
   return (
-    <main style={{
-      minHeight: '100vh',
-      backgroundColor: '#000000',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
+    <main style={{ 
+      height: '100vh', 
+      display: 'flex', 
+      flexDirection: 'column', 
+      alignItems: 'center', 
+      justifyContent: 'center', 
+      backgroundColor: 'transparent',
       textAlign: 'center',
       padding: '2rem'
     }}>
+      {/* Background Glow */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: -1, opacity: 0.1, pointerEvents: 'none' }}>
+        <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '60vw', height: '60vw', background: 'radial-gradient(circle, rgba(197, 160, 89, 0.3) 0%, transparent 70%)', filter: 'blur(120px)' }} />
+      </div>
+
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as const }}
       >
-        <p style={{ color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.4em', fontSize: '1rem', fontWeight: 600, marginBottom: '2rem', opacity: 0.6 }}>
+        <motion.p
+          animate={{ opacity: [0.3, 0.6, 0.3] }}
+          transition={{ duration: 3, repeat: Infinity }}
+          style={{ letterSpacing: '0.8em', fontSize: '0.7rem', textTransform: 'uppercase', marginBottom: '2rem', color: 'var(--color-primary)' }}
+        >
           Error 404
-        </p>
-        <h1 style={{
-          color: '#FFFFFF',
-          fontSize: 'clamp(3rem, 10vw, 8rem)',
-          lineHeight: 1,
-          fontFamily: 'var(--font-heading)',
-          marginBottom: '2rem'
-        }}>
-          Lost in Tradition
+        </motion.p>
+        
+        <h1 style={{ fontSize: 'clamp(3rem, 15vw, 8rem)', fontFamily: 'var(--font-heading)', margin: '0 0 2rem 0', lineHeight: 0.9 }}>
+          A Lost <br/> Recipe
         </h1>
         <p style={{
           color: 'rgba(255, 255, 255, 0.5)',

@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
+import { useRef } from 'react';
 
 export default function HeroSection() {
+  const sectionRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -14,8 +16,19 @@ export default function HeroSection() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"]
+  });
+
+  const dishY = useTransform(scrollYProgress, [0, 1], [0, -150]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const secondaryY = useTransform(scrollYProgress, [0, 1], [0, -250]);
+  const bgSkew = useTransform(scrollYProgress, [0, 1], [0, 10]);
+
   return (
     <section 
+      ref={sectionRef}
       style={{
         position: 'relative',
         minHeight: '100vh',
@@ -41,16 +54,18 @@ export default function HeroSection() {
         transition={{ duration: 2 }}
       />
 
-      <div style={{
-        position: 'relative',
-        zIndex: 1,
-        maxWidth: '1280px',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        textAlign: 'center',
-      }}>
+      <motion.div 
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          maxWidth: '1280px',
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          textAlign: 'center',
+          y: textY
+        }}>
         <motion.div
           initial="hidden"
           animate="visible"
@@ -108,26 +123,16 @@ export default function HeroSection() {
         <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
           
           {/* Secondary Dish: Left (Paneer) - Hidden on mobile */}
-          {!isMobile && (
             <motion.div
-              initial={{ opacity: 0, x: -100, scale: 0.5 }}
-              animate={{ 
-                opacity: 0.6, x: 0, scale: 1,
-                y: [0, -20, 0] 
-              }}
-              transition={{ 
-                opacity: { duration: 1, delay: 0.8 },
-                x: { duration: 1, delay: 0.8 },
-                scale: { duration: 1, delay: 0.8 },
-                y: { duration: 4, repeat: Infinity, ease: "easeInOut" }
-              }}
+              className="animate-float will-change-transform"
               style={{
                 position: 'absolute',
                 left: '-5vw',
                 width: 'clamp(200px, 22vw, 300px)',
                 aspectRatio: '1',
                 zIndex: 1,
-                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
+                y: secondaryY
               }}
             >
               <div style={{ position: 'relative', width: '100%', height: '100%' }}>
@@ -142,9 +147,8 @@ export default function HeroSection() {
                   filter: 'blur(20px)'
                 }} />
                 
-                <motion.div
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
+                <div
+                  className="animate-spin-slow-reverse"
                   style={{ 
                     position: 'relative', 
                     width: '100%', height: '100%', 
@@ -156,10 +160,9 @@ export default function HeroSection() {
                   }}
                 >
                   <Image src="/images/paneer.png" alt="Sunehri Paneer" fill style={{ objectFit: 'cover' }} />
-                </motion.div>
+                </div>
               </div>
             </motion.div>
-          )}
 
           {/* Main Biryani Bowl */}
           <motion.div
@@ -175,7 +178,8 @@ export default function HeroSection() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              zIndex: 2
+              zIndex: 2,
+              y: dishY
             }}
           >
             <div style={{
@@ -187,9 +191,8 @@ export default function HeroSection() {
               filter: 'blur(40px)'
             }} />
             
-            <motion.div 
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+            <div
+              className="will-change-transform"
               style={{
                 width: '100%',
                 height: '100%',
@@ -201,18 +204,19 @@ export default function HeroSection() {
                 border: '6px solid rgba(255, 255, 255, 0.1)'
               }}
             >
-              <Image 
-                src="/images/hero_biryani.png" 
-                alt="Pratarasa Signature Nawabi Biryani"
-                fill
-                priority
-                style={{ objectFit: 'cover' }}
-              />
-            </motion.div>
+              <div className="animate-spin-slow" style={{ width: '100%', height: '100%', position: 'relative' }}>
+                <Image 
+                  src="/images/hero_biryani.png" 
+                  alt="Pratarasa Signature Nawabi Biryani"
+                  fill
+                  priority
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
+            </div>
 
-            <motion.div 
-              animate={{ rotate: -360 }}
-              transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+            <div 
+              className="animate-spin-slow-reverse will-change-transform"
               style={{
                 position: 'absolute',
                 width: '110%', height: '110%',
@@ -224,19 +228,8 @@ export default function HeroSection() {
           </motion.div>
 
           {/* Secondary Dish: Right (Fish) - Hidden on mobile */}
-          {!isMobile && (
             <motion.div
-              initial={{ opacity: 0, x: 100, scale: 0.5 }}
-              animate={{ 
-                opacity: 0.6, x: 0, scale: 1,
-                y: [20, 0, 20] 
-              }}
-              transition={{ 
-                opacity: { duration: 1, delay: 1 },
-                x: { duration: 1, delay: 1 },
-                scale: { duration: 1, delay: 1 },
-                y: { duration: 5, repeat: Infinity, ease: "easeInOut" }
-              }}
+              className="animate-float-delayed will-change-transform"
               style={{
                 position: 'absolute',
                 right: '-8vw',
@@ -244,7 +237,8 @@ export default function HeroSection() {
                 width: 'clamp(240px, 25vw, 350px)',
                 aspectRatio: '1',
                 zIndex: 1,
-                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
+                y: secondaryY
               }}
             >
               <div style={{ position: 'relative', width: '100%', height: '100%' }}>
@@ -259,9 +253,8 @@ export default function HeroSection() {
                   filter: 'blur(20px)'
                 }} />
 
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+                <div
+                  className="animate-spin-slow"
                   style={{ 
                     position: 'relative', 
                     width: '100%', height: '100%', 
@@ -273,13 +266,12 @@ export default function HeroSection() {
                   }}
                 >
                   <Image src="/images/fish.png" alt="Dakshini Fish Curry" fill style={{ objectFit: 'cover' }} />
-                </motion.div>
+                </div>
               </div>
             </motion.div>
-          )}
 
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

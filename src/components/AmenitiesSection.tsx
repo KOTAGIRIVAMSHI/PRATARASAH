@@ -49,13 +49,15 @@ export default function AmenitiesSection() {
     <motion.div 
       key={idx}
       variants={!isMobile ? itemVariant : {}}
-      initial={isMobile ? { opacity: 1 } : {}}
+      initial={isMobile ? { opacity: 1, scale: 0.95 } : {}}
+      whileInView={isMobile ? { opacity: 1, scale: 1 } : {}}
+      viewport={{ once: true }}
       whileHover={!isMobile ? { y: -15 } : {}}
       style={{
-        flex: isMobile ? '0 0 280px' : 'none',
-        padding: isMobile ? '2rem 1.5rem' : '4rem 2.5rem',
+        flex: isMobile ? '0 0 300px' : 'none',
+        padding: isMobile ? '2.5rem 2rem' : '4rem 2.5rem',
         backgroundColor: '#111111',
-        borderRadius: isMobile ? '24px' : '32px',
+        borderRadius: isMobile ? '28px' : '32px',
         border: '1px solid rgba(255, 255, 255, 0.08)',
         display: 'flex',
         flexDirection: 'column',
@@ -64,27 +66,28 @@ export default function AmenitiesSection() {
         boxShadow: '0 30px 60px rgba(0,0,0,0.5)',
         transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         marginRight: isMobile ? '1.5rem' : '0',
+        scrollSnapAlign: 'center',
         whiteSpace: 'normal'
       }}
     >
       <div style={{
-        width: isMobile ? '50px' : '100px',
-        height: isMobile ? '50px' : '100px',
-        borderRadius: isMobile ? '12px' : '30% 70% 70% 30% / 30% 30% 70% 70%',
-        background: isMobile ? 'rgba(255,255,255,0.05)' : 'linear-gradient(135deg, #FFFFFF 0%, #BBBBBB 100%)',
+        width: isMobile ? '60px' : '100px',
+        height: isMobile ? '60px' : '100px',
+        borderRadius: isMobile ? '16px' : '30% 70% 70% 30% / 30% 30% 70% 70%',
+        background: isMobile ? 'rgba(197, 160, 89, 0.1)' : 'linear-gradient(135deg, #FFFFFF 0%, #BBBBBB 100%)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         color: isMobile ? 'var(--color-primary)' : '#000000',
         boxShadow: !isMobile ? '0 20px 40px rgba(0,0,0,0.3)' : 'none'
       }}>
-        <amenity.icon size={isMobile ? 24 : 42} strokeWidth={1} />
+        <amenity.icon size={isMobile ? 28 : 42} strokeWidth={1} />
       </div>
-      <h3 style={{ fontSize: isMobile ? '1.3rem' : '1.8rem', color: '#FFFFFF', fontFamily: 'var(--font-heading)', margin: 0 }}>{amenity.title}</h3>
+      <h3 style={{ fontSize: isMobile ? '1.4rem' : '1.8rem', color: '#FFFFFF', fontFamily: 'var(--font-heading)', margin: 0 }}>{amenity.title}</h3>
       <p style={{ 
-        color: 'rgba(255,255,255,0.5)', 
+        color: 'rgba(255,255,255,0.6)', 
         lineHeight: 1.8, 
-        fontSize: isMobile ? '0.85rem' : '1.1rem',
+        fontSize: isMobile ? '0.95rem' : '1.1rem',
         margin: 0,
         textAlign: isMobile ? 'left' : 'center'
       }}>
@@ -95,7 +98,7 @@ export default function AmenitiesSection() {
 
   return (
     <section style={{
-      padding: isMobile ? '4rem 0' : '10rem 2rem',
+      padding: isMobile ? '6rem 0' : '10rem 2rem',
       backgroundColor: 'transparent',
       borderTop: '1px solid rgba(255, 255, 255, 0.05)',
       position: 'relative',
@@ -105,13 +108,13 @@ export default function AmenitiesSection() {
         maxWidth: '1400px', 
         margin: '0 auto',
         textAlign: isMobile ? 'left' : 'center',
-        padding: isMobile ? '0 2rem' : '0'
+        padding: isMobile ? '0 1.5rem' : '0'
       }}>
         {/* Header Logic */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
           style={{ marginBottom: isMobile ? '3rem' : '6rem' }}
         >
@@ -119,15 +122,15 @@ export default function AmenitiesSection() {
             color: 'var(--color-primary)', 
             textTransform: 'uppercase', 
             letterSpacing: '0.4em', 
-            fontSize: isMobile ? '0.7rem' : '0.8rem', 
-            marginBottom: isMobile ? '0.8rem' : '1.5rem', 
-            fontWeight: isMobile ? 800 : 600 
+            fontSize: isMobile ? '0.75rem' : '0.8rem', 
+            marginBottom: isMobile ? '1rem' : '1.5rem', 
+            fontWeight: 800 
           }}>
-            {isMobile ? 'Amenities' : 'Curated Amenities'}
+            {isMobile ? 'Philosophy' : 'Curated Amenities'}
           </p>
           <h2 style={{
             color: '#FFFFFF',
-            fontSize: isMobile ? '2.5rem' : 'clamp(3rem, 6vw, 5rem)',
+            fontSize: isMobile ? '2.8rem' : 'clamp(3rem, 6vw, 5rem)',
             lineHeight: 1.1,
             fontFamily: 'var(--font-heading)',
             margin: 0
@@ -137,18 +140,21 @@ export default function AmenitiesSection() {
         </motion.div>
       </div>
 
-      {/* Content: Marquee for Mobile, Grid for Desktop */}
+      {/* Content: Scroll Snap for Mobile, Grid for Desktop */}
       {isMobile ? (
-        <div style={{ overflow: 'hidden', whiteSpace: 'nowrap', width: '100%' }}>
-          <motion.div
-            animate={{ x: ["0%", "-100%"] }}
-            transition={{ ease: "linear", duration: 25, repeat: Infinity }}
-            style={{ display: 'flex' }}
-          >
-            {[...amenities, ...amenities, ...amenities, ...amenities].map((amenity, idx) => (
-              <AmenityCard key={idx} amenity={amenity} idx={idx} />
-            ))}
-          </motion.div>
+        <div style={{ 
+          display: 'flex', 
+          overflowX: 'auto', 
+          scrollSnapType: 'x mandatory',
+          padding: '0 1.5rem 3rem 1.5rem',
+          scrollbarWidth: 'none',
+          msOverflowStyle: 'none'
+        }}>
+          {amenities.map((amenity, idx) => (
+            <AmenityCard key={idx} amenity={amenity} idx={idx} />
+          ))}
+          {/* Add a spacer to allow end-scroll snapping */}
+          <div style={{ flex: '0 0 1px' }} />
         </div>
       ) : (
         <div className="container" style={{ maxWidth: '1400px', margin: '0 auto' }}>

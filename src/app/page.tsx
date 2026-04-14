@@ -1,14 +1,17 @@
 "use client";
 
-import React from 'react';
+import React, { Suspense } from 'react';
+import dynamic from 'next/dynamic';
 import HeroSection from '@/components/HeroSection';
-import MenuHighlights from '@/components/MenuHighlights';
-import AmenitiesSection from '@/components/AmenitiesSection';
-import ReviewsSection from '@/components/ReviewsSection';
-import ContactMap from '@/components/ContactMap';
-import BookingCTASection from '@/components/BookingCTASection';
-import FooterSection from '@/components/FooterSection';
-import GallerySection from '@/components/GallerySection';
+import PartnerBanners from '@/components/PartnerBanners';
+
+// Lazy load heavy components
+const MenuHighlights = dynamic(() => import('@/components/MenuHighlights'), { ssr: true });
+const AmenitiesSection = dynamic(() => import('@/components/AmenitiesSection'), { ssr: true });
+const ReviewsSection = dynamic(() => import('@/components/ReviewsSection'), { ssr: true });
+const ContactMap = dynamic(() => import('@/components/ContactMap'), { ssr: false });
+const BookingCTASection = dynamic(() => import('@/components/BookingCTASection'), { ssr: true });
+const GallerySection = dynamic(() => import('@/components/GallerySection'), { ssr: true });
 
 export default function Home() {
   return (
@@ -16,11 +19,11 @@ export default function Home() {
       <HeroSection />
       <GallerySection />
       <MenuHighlights />
+      <PartnerBanners />
       <AmenitiesSection />
       <ReviewsSection />
       <ContactMap />
       <BookingCTASection />
-      <FooterSection />
     </main>
   );
 }

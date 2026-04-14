@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation } from 'lucide-react';
+import { MapPin, Navigation, Map as MapIcon } from 'lucide-react';
 
 export default function ContactMap() {
   const [isMobile, setIsMobile] = useState(false);
   const [isMiniMobile, setIsMiniMobile] = useState(false);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -15,7 +17,26 @@ export default function ContactMap() {
     };
     handleResize();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    
+    // Intersection Observer for Lazy Loading Map
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' } // Load when map is within 200px of viewport
+    );
+
+    if (mapRef.current) {
+      observer.observe(mapRef.current);
+    }
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -61,21 +82,44 @@ export default function ContactMap() {
         }}>
           {/* Map Embed - Slide in from left */}
           <motion.div 
+            ref={mapRef}
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.2 }}
-            style={{ height: isMiniMobile ? '250px' : 'auto', width: '100%', filter: 'grayscale(1) invert(0.9) contrast(1.2)' }}
+            style={{ 
+              height: isMiniMobile ? '250px' : 'auto', 
+              width: '100%', 
+              filter: 'grayscale(1) invert(0.9) contrast(1.2)',
+              position: 'relative',
+              backgroundColor: '#1a1a1a' // Placeholder color
+            }}
           >
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.513460670!2d78.3169992!3d17.4778827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93c08cf5fa0d%3A0xdddd726e92b9e4d1!2sPratarasah!5e0!3m2!1sen!2sin!4v1712952000000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
+            {!shouldLoadMap ? (
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '1rem',
+                color: 'rgba(255,255,255,0.2)'
+              }}>
+                <MapIcon size={40} />
+                <span style={{ fontSize: '0.8rem', letterSpacing: '0.1em' }}>INITIALIZING VISION...</span>
+              </div>
+            ) : (
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.5134606700!2d78.3169992!3d17.4778827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93c08cf5fa0d%3A0xdddd726e92b9e4d1!2sPratarasah!5e0!3m2!1sen!2sin!4v1712952000000!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            )}
           </motion.div>
 
           {/* Location Info - Slide in from right */}
